@@ -1,0 +1,11 @@
+Forecast units = SUM(Facts[demand])
+
+Available units = SUM(Facts[on_hand])+SUM(Facts[inbound])
+
+Proposed units = SUM(Facts[order])
+
+Expected gap units = SUM(Facts[shortage])
+
+Mean shortage risk = AVERAGE(Facts[risk])
+
+After receipt = AVERAGE(Facts[after_risk])

@@ -1,0 +1,120 @@
+{
+  "name": "StockPilot",
+  "compatibilityLevel": 1550,
+  "model": {
+    "culture": "en-US",
+    "defaultPowerBIDataSourceVersion": "powerBI_V3",
+    "tables": [
+      {
+        "name": "Facts",
+        "columns": [
+          {
+            "name": "sku",
+            "dataType": "string",
+            "sourceColumn": "sku",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "on_hand",
+            "dataType": "int64",
+            "sourceColumn": "on_hand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "inbound",
+            "dataType": "int64",
+            "sourceColumn": "inbound",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "pack",
+            "dataType": "int64",
+            "sourceColumn": "pack",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "demand",
+            "dataType": "double",
+            "sourceColumn": "demand",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "order",
+            "dataType": "int64",
+            "sourceColumn": "order",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "risk",
+            "dataType": "double",
+            "sourceColumn": "risk",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "after_risk",
+            "dataType": "double",
+            "sourceColumn": "after_risk",
+            "summarizeBy": "none"
+          },
+          {
+            "name": "shortage",
+            "dataType": "int64",
+            "sourceColumn": "shortage",
+            "summarizeBy": "none"
+          }
+        ],
+        "measures": [
+          {
+            "name": "Forecast units",
+            "expression": "SUM(Facts[demand])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Available units",
+            "expression": "SUM(Facts[on_hand])+SUM(Facts[inbound])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Proposed units",
+            "expression": "SUM(Facts[order])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Expected gap units",
+            "expression": "SUM(Facts[shortage])",
+            "formatString": "#,0"
+          },
+          {
+            "name": "Mean shortage risk",
+            "expression": "AVERAGE(Facts[risk])",
+            "formatString": "0.0%"
+          },
+          {
+            "name": "After receipt",
+            "expression": "AVERAGE(Facts[after_risk])",
+            "formatString": "0.0%"
+          }
+        ],
+        "partitions": [
+          {
+            "name": "Facts",
+            "mode": "import",
+            "source": {
+              "type": "m",
+              "expression": [
+                "let",
+                "    Bytes = Binary.FromText(\"c2t1LG9uX2hhbmQsaW5ib3VuZCxwYWNrLGRlbWFuZCx0YXJnZXQsb3JkZXIscmlzayxzaG9ydGFnZSxhZnRlcl9yaXNrDQpFc3ByZXNzbywxOTUsMjAsMTIsNDc2LjY2NDYxMTgxNjQwNjI1LDUxMi41MzY2ODA3NTM2NzMzLDMwMCwxLjAsMjYyLDAuMDkzNzUNCkdyZWVuIHRlYSwzNjcsMTUsMTIsNDMwLjYwOTI4MzQ0NzI2NTYsNDYzLjAxNTM5MzU2NzMwMzM2LDg0LDEuMCw0OSwwLjA5Mzc1DQpPYXQgbWlsaywzMjUsMCwyNCw1MDQuMzY5MzIzNzMwNDY4NzUsNTQyLjMyNjM0OTkxMjM3MjIsMjQwLDEuMCwxNzksMC4wDQpHcmFub2xhLDUwMSw1MCw2LDQ4NC40ODQxOTE4OTQ1MzEyNSw1MjAuOTQ0NzM0MzgwNDMwNSwwLDAuMCwwLDAuMA0KQ29jb2EsMzkwLDE2MCwxMiw2NTIuMzUzMzMyNTE5NTMxMiw3MDEuNDQ3MTA0Mzk5MTM5MiwxNTYsMS4wLDEwMiwwLjA5Mzc1DQpIb25leSw2MDQsMTIwLDYsNzkyLjE0NTM4NTc0MjE4NzUsODUxLjc1OTQwNjEyNzI5MzMsMTMyLDAuOTA2MjUsNjgsMC4wOTM3NQ0KQ2hhaSw2NjMsMTEwLDEyLDEwNjMuNDIwMTY2MDE1NjI1LDExNDMuNDQ5MzUzMzI4NzQ4NywzNzIsMS4wLDI5MCwwLjA5Mzc1DQpDb2xkIGJyZXcsODQwLDAsMjQsMTAzNi4xOTYwNDQ5MjE4NzUsMTExNC4xNzY0NDI1MzE2NjgsMjg4LDEuMCwxOTYsMC4wOTM3NQ0K\", BinaryEncoding.Base64),",
+                "    Source = Csv.Document(Bytes, [Delimiter=\",\",Encoding=65001,QuoteStyle=QuoteStyle.Csv]),",
+                "    Headers = Table.PromoteHeaders(Source,[PromoteAllScalars=true]),",
+                "    Fields = Table.SelectColumns(Headers,{\"sku\", \"on_hand\", \"inbound\", \"pack\", \"demand\", \"order\", \"risk\", \"after_risk\", \"shortage\"}),",
+                "    Typed = Table.TransformColumnTypes(Fields,{{\"sku\", type text}, {\"on_hand\", Int64.Type}, {\"inbound\", Int64.Type}, {\"pack\", Int64.Type}, {\"demand\", type number}, {\"order\", Int64.Type}, {\"risk\", type number}, {\"after_risk\", type number}, {\"shortage\", Int64.Type}},\"en-US\")",
+                "in",
+                "    Typed"
+              ]
+            }
+          }
+        ]
+      }
+    ]
+  }
+}

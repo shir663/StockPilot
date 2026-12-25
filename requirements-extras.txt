@@ -1,0 +1,4 @@
+-r requirements.txt
+torch==2.9.1
+prophet==1.2.1
+pyspark==4.0.1

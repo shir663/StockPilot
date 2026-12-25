@@ -1,0 +1,23 @@
+bundle:
+  name: stockpilot-planning
+variables:
+  cluster:
+    description: Existing Spark cluster ID
+  source:
+    description: Daily CSV path in a governed volume
+  output:
+    description: New Delta output directory for this run
+resources:
+  jobs:
+    daily_features:
+      name: StockPilot daily features
+      tasks:
+        - task_key: validate_and_transform
+          spark_python_task:
+            python_file: ./spark_job.py
+            parameters:
+              - ${var.source}
+              - ${var.output}
+              - --format
+              - delta
+          existing_cluster_id: ${var.cluster}

@@ -1,0 +1,55 @@
+{
+  "brand": "StockPilot",
+  "title": "Replenishment",
+  "file": "replenishment.csv",
+  "fields": {
+    "sku": "string",
+    "on_hand": "int64",
+    "inbound": "int64",
+    "pack": "int64",
+    "demand": "double",
+    "order": "int64",
+    "risk": "double",
+    "after_risk": "double",
+    "shortage": "int64"
+  },
+  "measures": {
+    "Forecast units": [
+      "SUM(Facts[demand])",
+      "int"
+    ],
+    "Available units": [
+      "SUM(Facts[on_hand])+SUM(Facts[inbound])",
+      "int"
+    ],
+    "Proposed units": [
+      "SUM(Facts[order])",
+      "int"
+    ],
+    "Expected gap units": [
+      "SUM(Facts[shortage])",
+      "int"
+    ],
+    "Mean shortage risk": [
+      "AVERAGE(Facts[risk])",
+      "pct"
+    ],
+    "After receipt": [
+      "AVERAGE(Facts[after_risk])",
+      "pct"
+    ]
+  },
+  "charts": [
+    [
+      "sku",
+      "Proposed units"
+    ],
+    [
+      "sku",
+      "Mean shortage risk"
+    ]
+  ],
+  "dimensions": [
+    "sku"
+  ]
+}
